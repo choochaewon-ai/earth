@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Re:Earth — 리얼스 | Return Project</title>
+  <meta name="description" content="Re:Earth (리얼스) — 청소년이 주도하는 지역 생태 복원 프로젝트, Return Project" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ocean-1: #0f6b9b;
+      --ocean-2: #3bb0d6;
+      --mountain-1: #0f8a56;
+      --mountain-2: #7fd08f;
+      --grass: #8ad07a;
+      --sand: #f6f1e6;
+      --muted: #6b7280;
+      --bg: #fbfdfc;
+      --card-shadow: 0 8px 24px rgba(15, 75, 100, 0.08);
+      --glass: rgba(255,255,255,0.6);
+      --radius: 14px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color:#0b2430;
+      background: linear-gradient(180deg, var(--bg), #eefaf1 60%);
+      -webkit-font-smoothing:antialiased;
+      scroll-behavior:smooth;
+      line-height:1.5;
+    }
+
+    /* Header / Nav */
+    header{
+      position:fixed;
+      left:0;right:0;top:0;
+      z-index:60;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:14px 28px;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.6), rgba(255,255,255,0.25));
+      border-bottom: 1px solid rgba(11,36,48,0.06);
+    }
+    .logo {
+      display:flex;
+      gap:12px;
+      align-items:center;
+      text-decoration:none;
+      color:inherit;
+    }
+    .logo svg{width:44px;height:44px}
+    .brand {
+      display:flex;
+      flex-direction:column;
+      line-height:1;
+    }
+    .brand .name{font-family:Poppins;} 
+    nav{
+      display:flex;
+      gap:18px;
+      align-items:center;
+    }
+    nav a{
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:600;
+      font-size:14px;
+      padding:8px 10px;
+      border-radius:10px;
+    }
+    nav a:hover{color:#072733;background:rgba(11,36,48,0.04)}
+
+    /* Hero */
+    .hero{
+      min-height:100vh;
+      padding:110px 6vw 60px;
+      display:flex;
+      align-items:center;
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(1200px 600px at 10% 20%, rgba(59,176,214,0.10), transparent 10%),
+        linear-gradient(180deg, rgba(15,107,155,0.06), rgba(15,138,86,0.04));
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:40px;
+      align-items:center;
+      width:100%;
+      max-width:1200px;
+      margin:0 auto;
+    }
+    .hero h1{
+      font-size:clamp(28px,5vw,44px);
+      margin:0 0 12px;
+      color:#05252a;
+      letter-spacing:-0.01em;
+    }
+    .hero p.lead{
+      margin:0 0 18px;
+      color:var(--muted);
+      font-size:16px;
+      max-width:62ch;
+    }
+    .cta-group{display:flex;gap:14px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:10px;
+      text-decoration:none;padding:12px 16px;border-radius:12px;font-weight:700;font-size:14px;
+      box-shadow:var(--card-shadow);
+    }
+    .btn-primary{
+      background: linear-gradient(90deg,var(--ocean-1),var(--ocean-2));
+      color:white;
+    }
+    .btn-ghost{
+      background:transparent;border:1px solid rgba(11,36,48,0.06);color:var(--muted);
+    }
+
+    /* hero card */
+    .hero-card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.75));
+      padding:18px;border-radius:16px;box-shadow:var(--card-shadow);
+      display:flex;flex-direction:column;gap:10px;
+      min-height:160px;align-items:flex-start;
+    }
+    .stat{display:flex;gap:12px;align-items:center}
+    .stat .num{font-weight:700;color:#07323a;font-size:20px}
+    .stat .meta{font-size:13px;color:var(--muted)}
+
+    /* sections */
+    section{
+      padding:72px 6vw;
+      max-width:1200px;margin:0 auto;
+    }
+    .section-title{
+      display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px;
+    }
+    .section-title h2{margin:0;font-size:20px;color:#053235}
+    .section-title p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Core activity - describe Return Project */
+    .card{
+      background:white;border-radius:12px;padding:20px;box-shadow:var(--card-shadow);
+    }
+    .grid-2{display:grid;grid-template-columns:1fr 360px;gap:20px;align-items:start}
+    .timeline{
+      display:flex;flex-direction:column;gap:12px;
+    }
+    .step{
+      display:flex;gap:12px;align-items:flex-start;
+    }
+    .step .dot{width:44px;height:44px;border-radius:12px;background:linear-gradient(180deg,var(--mountain-1),var(--mountain-2));display:flex;align-items:center;justify-content:center;color:white;font-weight:700}
+    .step .content{flex:1}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+
+    /* Campaign Participation */
+    .campaign-grid{display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start}
+    .campaign-form input, .campaign-form textarea, .campaign-form select{
+      width:100%;padding:12px;border-radius:10px;border:1px solid #e6eeee;background:linear-gradient(180deg,white, rgba(240,250,240,0.9));
+      outline:none;font-size:14px;margin-bottom:10px;
+    }
+    .campaign-form button{width:100%;padding:12px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--ocean-1),var(--ocean-2));color:white;font-weight:700}
+
+    /* News / Stories (blog) */
+    .posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .post{background:white;border-radius:12px;padding:14px;box-shadow:var(--card-shadow);display:flex;flex-direction:column;gap:10px;}
+    .post .thumb{height:140px;border-radius:10px;background:linear-gradient(135deg,var(--ocean-2),var(--mountain-2));display:flex;align-items:end;padding:12px;color:white;font-weight:700}
+    .post h3{margin:0;font-size:16px;color:#063138}
+    .meta{color:var(--muted);font-size:13px}
+
+    /* Donate / Contact */
+    .donate{
+      display:flex;gap:20px;align-items:center;
+      background:linear-gradient(90deg, rgba(15,107,155,0.06), rgba(127,208,143,0.04));
+      padding:18px;border-radius:12px;
+    }
+    .small{font-size:13px;color:var(--muted)}
+
+    /* Footer */
+    footer{padding:28px 6vw;background:transparent;border-top:1px solid rgba(11,36,48,0.04);margin-top:40px}
+    .footer-grid{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+    .social{display:flex;gap:10px;align-items:center}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero-grid{grid-template-columns:1fr;gap:18px}
+      .grid-2,.campaign-grid{grid-template-columns:1fr}
+      header{padding:12px 16px}
+      .hero{padding-top:96px}
+    }
+
+    /* small niceties */
+    .tag{display:inline-block;background:linear-gradient(90deg,var(--mountain-1),var(--mountain-2));color:white;padding:6px 10px;border-radius:999px;font-size:12px;font-weight:700}
+    .muted{color:var(--muted)}
+    .wave-decoration{
+      position:absolute;right:-8%;bottom:-6%;opacity:0.35;transform:rotate(-12deg);filter:blur(4px);
+    }
+
+    /* smooth reveal */
+    .reveal{opacity:0;transform:translateY(14px);transition:opacity .65s ease, transform .65s ease}
+    .reveal.show{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="#intro" class="logo" aria-label="Re:Earth 홈">
+      <!-- simple SVG logo: wave + leaf -->
+      <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#3bb0d6"/>
+            <stop offset="1" stop-color="#0f6b9b"/>
+          </linearGradient>
+          <linearGradient id="g2" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0" stop-color="#7fd08f"/>
+            <stop offset="1" stop-color="#0f8a56"/>
+          </linearGradient>
+        </defs>
+        <circle cx="32" cy="32" r="30" fill="url(#g2)"/>
+        <path d="M6 38c8-8 16-8 24-2 8 6 16 6 28 0" stroke="url(#g1)" stroke-width="4" stroke-linecap="round" fill="none"/>
+      </svg>
+      <div class="brand">
+        <span class="name" style="font-size:14px;color:#042b30">Re:Earth</span>
+        <span class="small muted" style="font-size:11px">non-profit youth foundation</span>
+      </div>
+    </a>
+
+    <nav aria-label="주요">
+      <a href="#intro">소개</a>
+      <a href="#core">핵심활동</a>
+      <a href="#campaign">캠페인참여</a>
+      <a href="#stories">뉴스/스토리</a>
+      <a href="#support">후원/문의</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section id="intro" class="hero" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div>
+          <span class="tag">Re:Earth — 리턴 프로젝트</span>
+          <h1 id="hero-title">다시, 지구를 생각하다 — 청소년 주도의 지역 생태 복원</h1>
+          <p class="lead">Re:Earth는 청소년이 직접 조사하고 설계하여 지역의 훼손된 자연을 되살리는 '리턴 프로젝트(Return Project)'를 운영합니다. 우리 동네의 하천, 공원, 교내 녹지를 청소년의 손으로 회복시키는 경험을 만드세요.</p>
+          <div class="cta-group">
+            <a class="btn btn-primary" href="#campaign">참여하기</a>
+            <a class="btn btn-ghost" href="#stories">성공 사례 보기</a>
+          </div>
+
+          <div style="display:flex;gap:12px;margin-top:18px;align-items:center">
+            <div class="hero-card" style="width:100%;max-width:520px;">
+              <div class="stat">
+                <div>
+                  <div class="num">12</div>
+                  <div class="meta">활동 진행 리턴 존</div>
+                </div>
+                <div style="margin-left:auto;text-align:right">
+                  <div class="num">+340</div>
+                  <div class="meta">참여 학생</div>
+                </div>
+              </div>
+              <div class="muted" style="font-size:13px">매월 정기 캠페인 · 학교별 챌린지 · Before & After 갤러리 업데이트</div>
+            </div>
+          </div>
+        </div>
+
+        <div aria-hidden="true">
+          <!-- decorative hero illustration made with CSS / SVG -->
+          <div style="border-radius:18px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.9),rgba(245,255,250,0.85));box-shadow:var(--card-shadow);min-height:320px;display:flex;flex-direction:column;justify-content:center;gap:18px">
+            <svg viewBox="0 0 400 240" style="width:100%;height:auto;">
+              <defs>
+                <linearGradient id="b1" x1="0" x2="1"><stop offset="0" stop-color="#3bb0d6"/><stop offset="1" stop-color="#0f6b9b"/></linearGradient>
+                <linearGradient id="g1" x1="0" x2="1"><stop offset="0" stop-color="#7fd08f"/><stop offset="1" stop-color="#0f8a56"/></linearGradient>
+              </defs>
+              <rect x="0" y="80" width="400" height="160" rx="12" fill="url(#g1)"/>
+              <path d="M0 140 Q80 110 160 140 T320 140 T400 140 V240 H0 Z" fill="url(#b1)" opacity="0.95"/>
+              <circle cx="320" cy="48" r="26" fill="#fff3b0" />
+              <text x="20" y="34" fill="#053235" style="font-weight:700;font-size:18px;font-family:Poppins">Return Project</text>
+              <text x="20" y="54" fill="#063138" style="font-size:12px">청소년이 직접 설계하는 지역 생태 복원 캠페인</text>
+            </svg>
+
+            <div style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+              <div style="display:flex;gap:10px;align-items:center">
+                <div style="width:56px;height:56px;border-radius:12px;background:linear-gradient(180deg,#fff,#f0fff4);display:flex;align-items:center;justify-content:center;font-weight:700">B→A</div>
+                <div>
+                  <div style="font-weight:700">Before → After 갤러리</div>
+                  <div class="muted" style="font-size:13px">사진으로 보는 복원 과정</div>
+                </div>
+              </div>
+              <div style="text-align:right">
+                <div class="muted" style="font-size:12px">다음 캠페인</div>
+                <div style="font-weight:700">2025-11-29</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- subtle wave decoration -->
+      <svg class="wave-decoration" viewBox="0 0 300 120" width="420" height="170">
+        <path d="M0 80 Q60 60 120 80 T300 80 L300 120 L0 120 Z" fill="#b7f0da"/>
+      </svg>
+    </section>
+
+    <!-- CORE ACTIVITY -->
+    <section id="core" aria-labelledby="core-title">
+      <div class="section-title">
+        <div>
+          <h2 id="core-title">핵심활동 — Return Project (리턴 프로젝트)</h2>
+          <p class="small muted">청소년이 직접 조사하고 계획해 지역 생태를 되살립니다.</p>
+        </div>
+        <div class="small muted">프로세스 · 조사 → 계획 → 실행 → 기록</div>
+      </div>
+
+      <div class="card grid-2 reveal" id="core-card">
+        <div>
+          <p style="margin-top:0">리턴 프로젝트는 학교나 동네의 훼손된 공간(하천, 방치된 공원, 교내 녹지 등)을 ‘리턴 존(Return Zone)’으로 지정해 청소년 팀이 직접 조사·설계·실행합니다. 활동은 과학적 관찰과 주민 참여를 결합하여 실질적이고 지속 가능한 변화를 목표로 합니다.</p>
+
+          <div class="timeline" style="margin-top:12px">
+            <div class="step">
+              <div class="dot">1</div>
+              <div class="content">
+                <strong>조사(Assess)</strong>
+                <div class="muted">훼손 원인 기록, 수질·토양·식생 상태 관찰, 커뮤니티 인터뷰</div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="dot">2</div>
+              <div class="content">
+                <strong>계획(Plan)</strong>
+                <div class="muted">복원 식물 선정, 쓰레기 제거 계획, 지역 협업 방법 설계</div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="dot">3</div>
+              <div class="content">
+                <strong>실행(Act)</strong>
+                <div class="muted">정기 봉사, 식재, 침식 방지 공사, 교육 캠페인</div>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="dot">4</div>
+              <div class="content">
+                <strong>기록 & 확산(Share)</strong>
+                <div class="muted">Before & After 갤러리, 활동 리포트, 지역 행사</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="chips" aria-hidden="true" style="margin-top:12px">
+            <div class="tag">학교 챌린지</div>
+            <div class="tag" style="background:linear-gradient(90deg,var(--ocean-1),var(--ocean-2))">월간 캠페인</div>
+            <div class="tag">데이터 기반 관찰</div>
+          </div>
+        </div>
+
+        <aside>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div class="card">
+              <strong>목표</strong>
+              <p class="small muted" style="margin-top:8px">첫 2년 내 50개 리턴 존 조성 · 지역 주민 1,000명 참여</p>
+            </div>
+
+            <div class="card">
+              <strong>참여 방법</strong>
+              <ol style="margin:8px 0 0 18px;padding:0">
+                <li>웹앱에서 캠페인 신청</li>
+                <li>팀 구성 및 조사 접수</li>
+                <li>월간 실행(현장 활동)</li>
+              </ol>
+            </div>
+
+            <div class="card">
+              <strong>성과 공유</strong>
+              <p class="muted small" style="margin:8px 0 0">모든 활동은 웹앱에 기록되어 다른 학교/단체와 지식을 공유합니다.</p>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- CAMPAIGN PARTICIPATION -->
+    <section id="campaign" aria-labelledby="campaign-title">
+      <div class="section-title">
+        <div>
+          <h2 id="campaign-title">캠페인 참여</h2>
+          <p class="small muted">팀 단위로 신청하고 활동을 시작하세요 — 초보자도 환영합니다.</p>
+        </div>
+        <div class="small muted">간단 신청 · 월간 스케줄 · 준비물 안내</div>
+      </div>
+
+      <div class="campaign-grid">
+        <div class="card campaign-form reveal" id="campaign-form">
+          <form id="joinForm" onsubmit="return handleJoin(event)">
+            <label for="school">학교/단체명</label>
+            <input id="school" name="school" required placeholder="예: OO고등학교 / OO동네 청소년단" />
+
+            <label for="team">팀명</label>
+            <input id="team" name="team" required placeholder="예: 바다지킴이" />
+
+            <label for="email">담당자 이메일</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com" />
+
+            <label for="zone">복원 희망 장소</label>
+            <select id="zone" name="zone">
+              <option value="river">하천</option>
+              <option value="park">공원</option>
+              <option value="school_garden">학교 녹지</option>
+              <option value="other">기타</option>
+            </select>
+
+            <label for="note">간단한 소개 / 팀 목표 (선택)</label>
+            <textarea id="note" name="note" rows="4" placeholder="우리는 지역 해변을 깨끗하게 하고 싶어요..."></textarea>
+
+            <button type="submit">팀 신청하기</button>
+          </form>
+        </div>
+
+        <aside class="card reveal" id="campaign-aside">
+          <h3 style="margin-top:0">월간 체크리스트</h3>
+          <ul style="margin:8px 0 0 18px">
+            <li>현장 안전 교육 (사전 30분)</li>
+            <li>쓰레기 수거 & 분류</li>
+            <li>지정 식물 심기 / 씨앗 파종</li>
+            <li>데이터(사진·측정치) 업로드</li>
+          </ul>
+
+          <div style="margin-top:14px">
+            <strong>준비물</strong>
+            <p class="small muted" style="margin:6px 0">장갑, 모종삽, 물병, 분류 봉투 (간단한 구비물로 시작 가능)</p>
+          </div>
+
+          <div style="margin-top:14px">
+            <strong>자주 묻는 질문</strong>
+            <p class="small muted" style="margin:6px 0 0">Q: 비용은 얼마인가요? / A: 기본 참여는 무료이며, 특수 장비 필요시 소액 지원을 요청할 수 있습니다.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- NEWS / STORIES -->
+    <section id="stories" aria-labelledby="stories-title">
+      <div class="section-title">
+        <div>
+          <h2 id="stories-title">뉴스 · 스토리</h2>
+          <p class="small muted">활동 리포트와 현장 사진으로 보는 리얼스의 발자취</p>
+        </div>
+        <div class="small muted">최신 업데이트</div>
+      </div>
+
+      <div class="posts reveal" id="posts-grid">
+        <!-- sample posts -->
+        <article class="post">
+          <div class="thumb">OO고 리턴존 · 갯골 복원</div>
+          <h3>OO고 학생들, 2주 만에 갯골 정화 완료</h3>
+          <div class="meta">2025-10-15 · 참여팀: OO고등학교</div>
+          <p class="muted small">쓰레기 수거와 식재 활동으로 생물 서식 환경이 눈에 띄게 개선되었습니다. 학생들이 직접 데이터로 변화를 기록했습니다.</p>
+        </article>
+
+        <article class="post">
+          <div class="thumb">하천 정비 & 식생 심기</div>
+          <h3>지역 하천의 작은 변화 — 3개월 관찰 보고</h3>
+          <div class="meta">2025-09-12 · 참여팀: 바다지킴이</div>
+          <p class="muted small">수질 지표 개선, 토착 식물의 회복이 확인되었습니다. 지역 주민들과의 협업 사례도 수록.</p>
+        </article>
+
+        <article class="post">
+          <div class="thumb">학교 녹지 회복 프로젝트</div>
+          <h3>교내 빈터, 작은 숲으로 다시 태어나다</h3>
+          <div class="meta">2025-08-04 · 참여팀: 그린하모니</div>
+          <p class="muted small">학생들의 지속적 관리로 교내 미기후가 개선되고 학습공간으로서의 가치가 높아졌습니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- DONATE / CONTACT -->
+    <section id="support" aria-labelledby="support-title">
+      <div class="section-title">
+        <div>
+          <h2 id="support-title">후원 · 문의</h2>
+          <p class="small muted">활동을 지원하시거나 협업을 원하시면 연락 주세요.</p>
+        </div>
+        <div class="small muted">투명한 집행 · 지역 우선</div>
+      </div>
+
+      <div class="card donate reveal" id="donate-card">
+        <div style="flex:1">
+          <h3 style="margin:0 0 6px">함께해 주세요</h3>
+          <p class="muted small" style="margin:0 0 10px">소액 후원부터 장비 지원, 학교·기관 협업까지 다양한 방식으로 참여하실 수 있습니다.</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="#" onclick="alert('테스트: 후원 문의가 전송되었습니다. (서버 미연결)');return false">후원 문의</a>
+            <a class="btn btn-ghost" href="#campaign">팀으로 참여</a>
+          </div>
+        </div>
+
+        <div style="width:320px">
+          <form id="contactForm" onsubmit="return handleContact(event)">
+            <input id="cname" name="cname" placeholder="이름 / 단체명" required />
+            <input id="cemail" name="cemail" type="email" placeholder="연락 이메일" required />
+            <input id="cwhat" name="cwhat" placeholder="후원/협업/문의 중 선택" required />
+            <button style="margin-top:8px" type="submit">문의 보내기</button>
+          </form>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="footer-grid">
+      <div>
+        <div style="font-weight:700">Re:Earth (리얼스)</div>
+        <div class="muted small">청소년 비영리재단 · Return Project 운영</div>
+      </div>
+      <div class="social">
+        <div class="muted small">SNS: </div>
+        <a href="#" class="muted">Instagram</a>
+        <a href="#" class="muted">YouTube</a>
+        <a href="#" class="muted">Email</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // small reveal on scroll
+    const revealEls = document.querySelectorAll('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e=>{
+        if(e.isIntersecting) e.target.classList.add('show');
+      });
+    }, {threshold: 0.12});
+    revealEls.forEach(el=>io.observe(el));
+
+    // simple form handlers (no backend) - show friendly modal or alert
+    function handleJoin(e){
+      e.preventDefault();
+      const form = e.target;
+      const team = form.team?.value || '팀';
+      alert(team + ' 신청이 접수되었습니다.\n(테스트 모드 — 실제 전송은 서버 연동 필요합니다.)');
+      form.reset();
+      // simulate adding to stories (client-side only)
+      return false;
+    }
+
+    function handleContact(e){
+      e.preventDefault();
+      const name = document.getElementById('cname').value || '익명';
+      alert(name + ' 님, 문의가 접수되었습니다. 빠르게 회신드릴게요. (테스트 모드)');
+      e.target.reset();
+      return false;
+    }
+
+    // keyboard navigation improvement: skip to content
+    document.addEventListener('keydown', (ev) => {
+      if(ev.key === "k" && (ev.ctrlKey || ev.metaKey)){
+        ev.preventDefault();
+        document.getElementById('campaign').scrollIntoView({behavior:'smooth'});
+      }
+    });
+
+    // small accessibility: reduce motion respect
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(prefersReduced){
+      document.documentElement.style.scrollBehavior = 'auto';
+      revealEls.forEach(el=>el.classList.add('show'));
+    }
+  </script>
+</body>
+</html>
